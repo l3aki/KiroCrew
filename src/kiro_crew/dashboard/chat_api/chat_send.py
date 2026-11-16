@@ -420,6 +420,13 @@ async def _api_chat_send(request: web.Request) -> web.StreamResponse:
 
         message, _ = redact_exfiltration_urls(message)
         message, _ = redact_credentials(message)
+    # The gateway's own nobody-typed opener for an owner's headless CLI run, and the
+    # defang of a typed copy of it (headless_marker).
+    from kiro_crew.dashboard.chat_api import headless_marker
+
+    message, headless_refused = headless_marker.apply(request, body, message)
+    if headless_refused is not None:
+        return headless_refused
     agent = body.get("agent", "")
     slot_name = body.get("slot")
     color_theme = body.get("color_theme", "")
