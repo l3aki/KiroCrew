@@ -76,7 +76,6 @@ def a_key(**overrides) -> ChatRuntimeKey:
         acp_backend="kiro",
         tool_search=None,
         memory_mode="persistent",
-        shared_scratch=None,
         mcp_gateway_overlay=None,
         mcp_gateway_socket=None,
     )
@@ -662,7 +661,6 @@ class TestChatRuntimeKey:
             ("extra_env", {"A": "9"}),
             ("acp_backend", "kas"),
             ("memory_mode", "incognito"),
-            ("shared_scratch", Path("/scratch/tree-a")),
             ("mcp_gateway_overlay", "/overlay/a.json"),
             ("mcp_gateway_socket", "/run/gw.sock"),
             ("model", "some-model-id"),
